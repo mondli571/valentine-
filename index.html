@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Will You Be My Valentine? 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+  }
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    overflow: hidden;
+    position: relative;
+  }
+  .card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 30px;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+  h1 {
+    margin-bottom: 15px;
+  }
+  p {
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  .buttons {
+    position: relative;
+    height: 130px;
+  }
+  .button {
+    padding: 14px;
+    border-radius: 30px;
+    font-weight: 600;
+    text-decoration: none;
+    display: block;
+    width: 100%;
+    position: absolute;
+    left: 0;
+    cursor: pointer;
+    user-select: none;
+  }
+  .yes {
+    background: #fff;
+    color: #ff4d6d;
+    top: 0;
+    position: relative; /* keep yes inside card */
+  }
+  .no {
+    background: rgba(255, 255, 255, 0.25);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    top: 0;
+    left: 0;
+    position: fixed; /* so it can move anywhere on screen */
+    width: auto;
+    padding: 12px 24px;
+    z-index: 10000;
+    transition: left 0.2s ease, top 0.2s ease;
+  }
+  footer {
+    margin-top: 20px;
+    font-size: 0.8rem;
+    opacity: 0.8;
+  }
+  /* HEARTS */
+  .heart {
+    position: fixed;
+    top: -20px;
+    font-size: 22px;
+    animation: fall linear forwards;
+    z-index: 1;
+  }
+  @keyframes fall {
+    to {
+      transform: translateY(110vh);
+      opacity: 0;
+    }
+  }
+  /* PLAY BUTTON OVERLAY */
+  #playOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 700;
+    cursor: pointer;
+    z-index: 9999;
+    user-select: none;
+  }
+  #playOverlay.hidden {
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>Will You Be My Valentine? 💖</h1>
+  <p>
+    Hey you 🌹<br /><br />
+    Valentine’s Day is about choosing someone special,<br />
+    and, I choose someone as amazing as you.
+  </p>
+  <p><strong>Will you be my Valentine?</strong> 💕</p>
+
+  <div class="buttons">
+    <div class="button yes" id="yesBtn">❤️ Yes, I’d love to</div>
+  </div>
+</div>
+
+<div class="button no" id="noBtn">🙈 No</div>
+
+<footer>Made with ❤️ just for you</footer>
+
+<!-- Hidden YouTube iframe -->
+<iframe
+  id="music"
+  src=""
+  allow="autoplay"
+  style="display:none"
+></iframe>
+
+<!-- Play overlay (hidden initially) -->
+<div id="playOverlay" class="hidden">Tap to Play Music 🎵</div>
+
+<script>
+  const noBtn = document.getElementById('noBtn');
+  const yesBtn = document.getElementById('yesBtn');
+  const music = document.getElementById('music');
+  const playOverlay = document.getElementById('playOverlay');
+
+  // Move NO button randomly anywhere in viewport
+  function moveNo() {
+    const btnRect = noBtn.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+
+    const maxX = vw - btnRect.width;
+    const maxY = vh - btnRect.height;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+  }
+
+  noBtn.addEventListener('mouseenter', moveNo);
+  noBtn.addEventListener('touchstart', moveNo);
+
+  // Create hearts animation
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = '❤️';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (2 + Math.random() * 3) + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+  }
+
+  // When YES clicked
+  yesBtn.addEventListener('click', () => {
+    // Drop hearts
+    for (let i = 0; i < 35; i++) {
+      createHeart();
+    }
+    // Show play overlay for user to tap and start music
+    playOverlay.classList.remove('hidden');
+  });
+
+  // Play overlay click: play the music
+  playOverlay.addEventListener('click', () => {
+    music.src = "https://www.youtube.com/embed/0w0ntj0eR4Y?autoplay=1";
+    playOverlay.classList.add('hidden');
+  });
+
+  // Initialize NO button position so it's visible
+  window.onload = moveNo;
+  window.onresize = moveNo;
+</script>
+</body>
+</html>
